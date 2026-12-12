@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/upload", "destination": "https://v-construction-pr.cloud.run/upload" },
+    { "source": "/download_report/:path*", "destination": "https://v-construction-pr.cloud.run/download_report/:path*" },
+    { "source": "/download_pdf/:path*", "destination": "https://v-construction-pr.cloud.run/download_pdf/:path*" },
+    { "source": "/((?!assets/|favicon\\.svg$).*)", "destination": "/index.html" }
+  ]
+}
