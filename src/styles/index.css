@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "./report.css";
+
+/* ---------------------------------------------------------------------------
+   V Constructions design tokens
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Midnight indigo structure, indigo actions, teal completion, copper attention. */
+  --color-ink: #151b3b;          /* sidebar / darkest surface */
+  --color-ink-soft: #212a54;     /* sidebar hover / raised */
+  --color-ink-line: #2c3663;     /* sidebar dividers */
+  --color-brand: #4b5bdc;        /* primary actions, focus, links */
+  --color-brand-strong: #3b4ac2;
+  --color-brand-soft: #8b97f0;
+  --color-brand-tint: #eef0fe;
+  --color-slate: #46506e;        /* secondary text */
+  --color-accent: #d68b3a;       /* copper: attention, pending */
+  --color-accent-strong: #a8621d;
+  --color-accent-tint: #fcf1e5;
+  --color-canvas: #eef1f8;       /* app background: cool mist, not white */
+  --color-surface: #ffffff;
+  --color-line: #dde2ef;
+  --color-line-soft: #e9ecf6;
+  --color-text: #151a33;
+  --color-muted: #5b6380;        /* WCAG AA on white and canvas */
+  --color-faint: #7d84a0;
+  --color-success: #13836a;
+  --color-success-tint: #e3f4ef;
+  --color-danger: #bf4338;
+  --color-danger-tint: #fcecea;
+  --color-warning: #95561a;
+  --color-warning-tint: #fcf1e5;
+
+  /* Report palette (same family) */
+  --color-forest: #1b2452;       /* deep indigo: headings, numerals */
+  --color-forest-soft: #283471;
+  --color-emerald: #129184;      /* teal: completed work */
+  --color-emerald-strong: #0b6e66;
+  --color-mint: #e2f4f1;
+  --color-ivory: #f8f9fd;
+  --color-champagne: #f0dfcb;
+  --color-champagne-soft: #faf2e8;
+  --color-bronze: #85501f;       /* text on champagne */
+  --color-soft-grey: #f1f3fa;
+  --color-coral: #e0695d;
+  --color-coral-strong: #b03d33;
+  --color-coral-tint: #fcefed;
+
+  --shadow-card: 0 1px 2px rgba(21, 27, 59, 0.05);
+  --shadow-soft: 0 1px 2px rgba(21, 27, 59, 0.04), 0 8px 24px -12px rgba(21, 27, 59, 0.14);
+  --shadow-lift: 0 2px 4px rgba(21, 27, 59, 0.05), 0 18px 36px -16px rgba(21, 27, 59, 0.24);
+  --shadow-raised: 0 4px 16px -4px rgba(21, 27, 59, 0.12), 0 1px 3px rgba(21, 27, 59, 0.06);
+  --shadow-overlay: 0 16px 48px -12px rgba(21, 27, 59, 0.4);
+  --shadow-brand: 0 1px 2px rgba(59, 74, 194, 0.25), 0 8px 20px -8px rgba(75, 91, 220, 0.55);
+
+  --animate-enter: enter 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 160ms ease-out both;
+  --animate-toast: toast 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  --animate-indeterminate: indeterminate 1.6s ease-in-out infinite;
+  --animate-drawer: drawer 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-zoom: zoom 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-float: float 3.2s ease-in-out infinite;
+  --animate-ring: ring 2.4s ease-out infinite;
+
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes toast {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+  @keyframes zoom {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0.6); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes ring {
+    0% { box-shadow: 0 0 0 0 rgba(18, 145, 132, 0.35); }
+    70%, 100% { box-shadow: 0 0 0 14px rgba(18, 145, 132, 0); }
+  }
+  @keyframes drawer {
+    from { transform: translateX(-100%); }
+    to { transform: none; }
+  }
+  @keyframes indeterminate {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-canvas text-text font-sans antialiased;
+    background-image: radial-gradient(1200px 420px at 70% -120px, rgb(75 91 220 / 0.09), transparent 70%);
+    font-feature-settings: "cv11", "ss01";
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  ::selection { background: var(--color-brand-tint); }
+}
+
+@layer components {
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-line-soft) 25%, #e6e9eb 37%, var(--color-line-soft) 63%);
+    background-size: 400% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: 4px;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+  /* Draws the check mark on the completion screen. */
+  .draw-check { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw-check 420ms 260ms ease-out forwards; }
+  @keyframes draw-check { to { stroke-dashoffset: 0; } }
+  /* Sidebar labels fade instead of popping when the rail expands. */
+  .nav-label { animation: var(--animate-fade); }
+}
+
+/* Respect reduced-motion preferences everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reports print as clean documents: no application chrome. */
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; background-image: none; }
+  .no-print { display: none !important; }
+  .print-plain { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+  .print-break-avoid { break-inside: avoid; }
+}

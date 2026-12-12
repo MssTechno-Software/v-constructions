@@ -1,0 +1,79 @@
+/* ---------------------------------------------------------------------------
+   Site Progress Report: screen motion + dedicated print (A4 / Save as PDF) styles
+   --------------------------------------------------------------------------- */
+
+/* Blueprint grid behind the report header */
+.report-hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(27 36 82 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(27 36 82 / 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 90% at 100% 0%, #000 20%, transparent 70%);
+}
+
+/* Section reveal on scroll, with staggered children */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 600ms ease, transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+.reveal .stagger-item {
+  opacity: 0;
+}
+.reveal.is-shown .stagger-item {
+  animation: report-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms + 120ms);
+}
+@keyframes report-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal .stagger-item { opacity: 1; transform: none; animation: none; transition: none; }
+}
+
+/* ------------------------------- Print ---------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 13mm 17mm;
+  }
+
+  html, body { background: #fff !important; }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Everything is visible in print, regardless of scroll-reveal state. */
+  .reveal, .reveal .stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .kpi-bar { transform: none !important; }
+  .print-page-break { break-after: page; page-break-after: always; height: 0; }
+  .report-root > .print-page-break { margin: 0 !important; }
+
+  .report-root { font-size: 10pt; }
+  .report-root img { max-width: 100%; }
+
+  /* Pagination */
+  .print-avoid { break-inside: avoid; page-break-inside: avoid; }
+  .print-keep-with-next { break-after: avoid; page-break-after: avoid; }
+  .report-section { break-inside: auto; box-shadow: none !important; }
+  .report-section + .report-section { margin-top: 6mm; }
+  .report-hero, .report-kpis { break-inside: avoid; box-shadow: none !important; }
+  .transcript-row { break-inside: avoid; }
+  .report-root h2, .report-root h3 { break-after: avoid; }
+
+  /* Lighter surfaces on paper */
+  .report-card { box-shadow: none !important; }
+}
